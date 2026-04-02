@@ -1,8 +1,14 @@
--- [[ 99 NIGHTS IN THE FOREST: COMPLETE MASTER OVERLORD ]]
--- [[ COMPATIBLE WITH: DELTA, WAVE, BUNNI, XENO, & MOBILE ]]
+-- [[ 👑 99 NIGHTS IN THE FOREST: DEFINITIVE MASTER OVERLORD ]]
+-- [[ COMPATIBLE WITH ALL EXECUTORS: DELTA, WAVE, BUNNI, XENO ]]
 
 local OrionLib = loadstring(game:HttpGet(('https://githubusercontent.com')))()
-local Window = OrionLib:MakeWindow({Name = "👑 99 Nights | MASTER OVERLORD", HidePremium = false, SaveConfig = true, ConfigFolder = "Overlord99Master"})
+local Window = OrionLib:MakeWindow({
+    Name = "👑 99 Nights | MASTER OVERLORD", 
+    HidePremium = false, 
+    SaveConfig = true, 
+    ConfigFolder = "Overlord99Master",
+    IntroText = "Initializing Overlord Hub..."
+})
 
 -- [[ GLOBAL SETTINGS ]]
 _G.BaseLocation = nil
@@ -10,11 +16,11 @@ _G.KillRange = 30
 _G.ChopRange = 30
 _G.BringSearch = ""
 
--- [[ TAB 1: COMBAT & AURAS ]]
+-- [[ TAB 1: AURAS (COMBAT & HARVEST) ]]
 local AuraTab = Window:MakeTab({Name = "Auras & Combat", Icon = "rbxassetid://4483345906"})
 
 AuraTab:AddToggle({
-    Name = "Universal Kill Aura (Deer, Bunnies, Mobs)",
+    Name = "Universal Kill Aura (Bunnies, Wolves, Deer, Mobs)",
     Default = false,
     Callback = function(Value)
         _G.KillAura = Value
@@ -34,7 +40,13 @@ AuraTab:AddToggle({
     end    
 })
 
-AuraTab:AddSlider({Name = "Kill Aura Range", Min = 5, Max = 150, Default = 30, Color = Color3.fromRGB(255,0,0), Increment = 1, Callback = function(V) _G.KillRange = V end})
+AuraTab:AddSlider({
+    Name = "Kill Aura Range", 
+    Min = 5, Max = 200, Default = 30, 
+    Color = Color3.fromRGB(255,0,0), 
+    Increment = 1, 
+    Callback = function(V) _G.KillRange = V end
+})
 
 AuraTab:AddToggle({
     Name = "Chop Aura (Auto-Break Trees)",
@@ -56,14 +68,31 @@ AuraTab:AddToggle({
     end    
 })
 
-AuraTab:AddSlider({Name = "Chop Aura Range", Min = 5, Max = 150, Default = 30, Color = Color3.fromRGB(0,255,0), Increment = 1, Callback = function(V) _G.ChopRange = V end})
+AuraTab:AddSlider({
+    Name = "Chop Aura Range", 
+    Min = 5, Max = 200, Default = 30, 
+    Color = Color3.fromRGB(0,255,0), 
+    Increment = 1, 
+    Callback = function(V) _G.ChopRange = V end
+})
 
 -- [[ TAB 2: ITEM MAGNET & SEARCH ]]
 local LootTab = Window:MakeTab({Name = "Item Magnet", Icon = "rbxassetid://4483362458"})
 
-LootTab:AddButton({Name = "Set Campfire (Drop Point)", Callback = function() _G.BaseLocation = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame end})
+LootTab:AddButton({
+    Name = "Set Campfire (Drop Point)", 
+    Callback = function() 
+        _G.BaseLocation = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame 
+        OrionLib:MakeNotification({Name = "Base Set", Content = "Loot will fly to your current spot.", Time = 3})
+    end
+})
 
-LootTab:AddTextbox({Name = "Search Items (Guns, Armor, Food, Wood)", Default = "", TextDisappear = false, Callback = function(V) _G.BringSearch = V:lower() end})
+LootTab:AddTextbox({
+    Name = "Search Items (Guns, Armor, Food, Fuel)", 
+    Default = "", 
+    TextDisappear = false, 
+    Callback = function(V) _G.BringSearch = V:lower() end
+})
 
 LootTab:AddToggle({
     Name = "Bring Searched Items to Base",
@@ -86,11 +115,11 @@ LootTab:AddToggle({
     end    
 })
 
--- [[ TAB 3: MISSIONS & REWARDS ]]
+-- [[ TAB 3: MISSIONS & AUTO-RESCUE ]]
 local MissionTab = Window:MakeTab({Name = "Missions", Icon = "rbxassetid://4483364237"})
 
 MissionTab:AddToggle({
-    Name = "Auto-Rescue Kids & Diamonds",
+    Name = "Auto-Rescue Kids & Collect Diamonds",
     Default = false,
     Callback = function(Value)
         _G.Mission = Value
@@ -109,11 +138,11 @@ MissionTab:AddToggle({
     end    
 })
 
--- [[ TAB 4: SURVIVAL & AUTOMATION ]]
+-- [[ TAB 4: SURVIVAL AUTOMATION ]]
 local SurvTab = Window:MakeTab({Name = "Survival", Icon = "rbxassetid://4483345906"})
 
 SurvTab:AddToggle({
-    Name = "Auto-Fuel Fire (Wood/Coal/Barrels)",
+    Name = "Auto-Fuel Fire (Universal Fuel)",
     Default = false,
     Callback = function(Value)
         _G.AutoFuel = Value
@@ -149,11 +178,11 @@ SurvTab:AddToggle({
     end    
 })
 
--- [[ TAB 5: VISUALS & UTILITY ]]
-local UtilTab = Window:MakeTab({Name = "Visuals & Settings", Icon = "rbxassetid://4483345906"})
+-- [[ TAB 5: VISUALS & SETTINGS ]]
+local UtilTab = Window:MakeTab({Name = "Visuals & Utility", Icon = "rbxassetid://4483345906"})
 
 UtilTab:AddButton({
-    Name = "Night Skip (No Fog/FullBright)",
+    Name = "Night Skip (FullBright / No Fog)",
     Callback = function()
         game:GetService("Lighting").Brightness = 2
         game:GetService("Lighting").ClockTime = 14
@@ -162,7 +191,7 @@ UtilTab:AddButton({
 })
 
 UtilTab:AddToggle({
-    Name = "ESP (Gems/Eggs/Chests)",
+    Name = "Universal ESP (Gems/Eggs/Chests)",
     Default = false,
     Callback = function(Value)
         _G.ESP = Value
@@ -176,8 +205,6 @@ UtilTab:AddToggle({
         end
     end    
 })
-
-UtilTab:AddButton({Name = "Server Hop", Callback = function() --[[ Hopper Code Here ]] end})
 
 -- [[ ANTI-BAN PROTECTION ]]
 local mt = getrawmetatable(game)
