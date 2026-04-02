@@ -1,8 +1,8 @@
--- [[ 👑 99 NIGHTS IN THE FOREST: GOD-TIER OVERLORD HUB ]]
--- [[ VERSION: APRIL 2026 SPECIAL (KEYLESS & GITHUB READY) ]]
+-- [[ 99 NIGHTS IN THE FOREST: COMPLETE MASTER OVERLORD ]]
+-- [[ COMPATIBLE WITH: DELTA, WAVE, BUNNI, XENO, & MOBILE ]]
 
 local OrionLib = loadstring(game:HttpGet(('https://githubusercontent.com')))()
-local Window = OrionLib:MakeWindow({Name = "👑 99 Nights | OVERLORD HUB", HidePremium = false, SaveConfig = true, ConfigFolder = "Overlord99"})
+local Window = OrionLib:MakeWindow({Name = "👑 99 Nights | MASTER OVERLORD", HidePremium = false, SaveConfig = true, ConfigFolder = "Overlord99Master"})
 
 -- [[ GLOBAL SETTINGS ]]
 _G.BaseLocation = nil
@@ -10,52 +10,11 @@ _G.KillRange = 30
 _G.ChopRange = 30
 _G.BringSearch = ""
 
--- [[ TAB 1: VISUALS (ESP & NIGHT SKIP) ]]
-local VisTab = Window:MakeTab({Name = "Visuals & ESP", Icon = "rbxassetid://4483345906"})
-
-VisTab:AddButton({
-    Name = "Night Skip (FullBright & No Fog)",
-    Callback = function()
-        game:GetService("Lighting").Brightness = 2
-        game:GetService("Lighting").ClockTime = 14
-        game:GetService("Lighting").FogEnd = 100000
-        game:GetService("Lighting").GlobalShadows = false
-    end    
-})
-
-VisTab:AddToggle({
-    Name = "Universal ESP (Gems, Eggs, Chests)",
-    Default = false,
-    Callback = function(Value)
-        _G.ESP = Value
-        while _G.ESP do
-            pcall(function()
-                for _, v in pairs(game.Workspace:GetDescendants()) do
-                    if v:IsA("BasePart") or v:IsA("MeshPart") then
-                        local n = v.Name:lower()
-                        if (n:find("egg") or n:find("chest") or n:find("gem") or n:find("diamond")) and not v:FindFirstChild("OverlordESP") then
-                            local h = Instance.new("Highlight", v)
-                            h.Name = "OverlordESP"
-                            h.FillColor = n:find("egg") and Color3.fromRGB(0,255,0) or Color3.fromRGB(255,255,0)
-                        end
-                    end
-                end
-            end)
-            task.wait(5)
-        end
-        if not Value then
-            for _, v in pairs(game.Workspace:GetDescendants()) do
-                if v:FindFirstChild("OverlordESP") then v.OverlordESP:Destroy() end
-            end
-        end
-    end    
-})
-
--- [[ TAB 2: AURAS (KILL & CHOP) ]]
-local AuraTab = Window:MakeTab({Name = "Overlord Auras", Icon = "rbxassetid://4483345906"})
+-- [[ TAB 1: COMBAT & AURAS ]]
+local AuraTab = Window:MakeTab({Name = "Auras & Combat", Icon = "rbxassetid://4483345906"})
 
 AuraTab:AddToggle({
-    Name = "Kill Aura (Universal - Incl. Deer/Bunnies)",
+    Name = "Universal Kill Aura (Deer, Bunnies, Mobs)",
     Default = false,
     Callback = function(Value)
         _G.KillAura = Value
@@ -75,10 +34,10 @@ AuraTab:AddToggle({
     end    
 })
 
-AuraTab:AddSlider({Name = "Kill Range", Min = 5, Max = 150, Default = 30, Color = Color3.fromRGB(255,0,0), Increment = 1, Callback = function(V) _G.KillRange = V end})
+AuraTab:AddSlider({Name = "Kill Aura Range", Min = 5, Max = 150, Default = 30, Color = Color3.fromRGB(255,0,0), Increment = 1, Callback = function(V) _G.KillRange = V end})
 
 AuraTab:AddToggle({
-    Name = "Chop Aura (Auto-Trees)",
+    Name = "Chop Aura (Auto-Break Trees)",
     Default = false,
     Callback = function(Value)
         _G.ChopAura = Value
@@ -97,14 +56,14 @@ AuraTab:AddToggle({
     end    
 })
 
-AuraTab:AddSlider({Name = "Chop Range", Min = 5, Max = 150, Default = 30, Color = Color3.fromRGB(0,255,0), Increment = 1, Callback = function(V) _G.ChopRange = V end})
+AuraTab:AddSlider({Name = "Chop Aura Range", Min = 5, Max = 150, Default = 30, Color = Color3.fromRGB(0,255,0), Increment = 1, Callback = function(V) _G.ChopRange = V end})
 
--- [[ TAB 3: SEARCHABLE MAGNET ]]
+-- [[ TAB 2: ITEM MAGNET & SEARCH ]]
 local LootTab = Window:MakeTab({Name = "Item Magnet", Icon = "rbxassetid://4483362458"})
 
-LootTab:AddButton({Name = "Set Campfire (Loot Drop Point)", Callback = function() _G.BaseLocation = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame end})
+LootTab:AddButton({Name = "Set Campfire (Drop Point)", Callback = function() _G.BaseLocation = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame end})
 
-LootTab:AddTextbox({Name = "Search Items (Food, Gun, Armor, Wood)", Default = "", TextDisappear = false, Callback = function(V) _G.BringSearch = V:lower() end})
+LootTab:AddTextbox({Name = "Search Items (Guns, Armor, Food, Wood)", Default = "", TextDisappear = false, Callback = function(V) _G.BringSearch = V:lower() end})
 
 LootTab:AddToggle({
     Name = "Bring Searched Items to Base",
@@ -127,18 +86,18 @@ LootTab:AddToggle({
     end    
 })
 
--- [[ TAB 4: MISSIONS & SURVIVAL ]]
-local SurvTab = Window:MakeTab({Name = "Survival & Missions", Icon = "rbxassetid://4483364237"})
+-- [[ TAB 3: MISSIONS & REWARDS ]]
+local MissionTab = Window:MakeTab({Name = "Missions", Icon = "rbxassetid://4483364237"})
 
-SurvTab:AddToggle({
-    Name = "Auto-Rescue Kids & Scout Eggs",
+MissionTab:AddToggle({
+    Name = "Auto-Rescue Kids & Diamonds",
     Default = false,
     Callback = function(Value)
         _G.Mission = Value
         while _G.Mission do
             pcall(function()
                 for _, v in pairs(game.Workspace:GetDescendants()) do
-                    if (v.Name:lower():find("kid") or v.Name:lower():find("egg")) and v:IsA("BasePart") then
+                    if (v.Name:lower():find("kid") or v.Name:lower():find("diamond") or v.Name:lower():find("chest") or v.Name:lower():find("egg")) and v:IsA("BasePart") then
                         game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = v.CFrame
                         task.wait(0.5)
                         game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = _G.BaseLocation
@@ -150,12 +109,15 @@ SurvTab:AddToggle({
     end    
 })
 
+-- [[ TAB 4: SURVIVAL & AUTOMATION ]]
+local SurvTab = Window:MakeTab({Name = "Survival", Icon = "rbxassetid://4483345906"})
+
 SurvTab:AddToggle({
-    Name = "Auto-Fuel Campfire (Universal)",
+    Name = "Auto-Fuel Fire (Wood/Coal/Barrels)",
     Default = false,
     Callback = function(Value)
-        _G.Fuel = Value
-        while _G.Fuel do
+        _G.AutoFuel = Value
+        while _G.AutoFuel do
             pcall(function()
                 for _, v in pairs(game.Workspace:GetDescendants()) do
                     if v.Name == "Campfire" or v.Name == "Fire" then
@@ -168,19 +130,62 @@ SurvTab:AddToggle({
     end    
 })
 
--- [[ TAB 5: ANTI-BAN & STEALTH ]]
-local ProtectTab = Window:MakeTab({Name = "Anti-Ban", Icon = "rbxassetid://4483345906"})
-
-ProtectTab:AddButton({
-    Name = "Bypass Remote Detection",
-    Callback = function()
-        local mt = getrawmetatable(game)
-        setreadonly(mt, false)
-        local old = mt.__namecall
-        mt.__namecall = newcclosure(function(self, ...)
-            if getnamecallmethod() == "FireServer" and self.Name == "DetectionRemote" then return nil end
-            return old(self, ...)
-        end)
-        OrionLib:MakeNotification({Name = "Secured", Content = "Stealth Active.", Time = 3})
-    end
+SurvTab:AddToggle({
+    Name = "Auto-Eat (Prevent Starvation)",
+    Default = false,
+    Callback = function(Value)
+        _G.AutoEat = Value
+        while _G.AutoEat do
+            if game.Players.LocalPlayer.Character.Stats.Hunger.Value < 40 then
+                for _, tool in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
+                    if tool.Name:lower():find("meat") or tool.Name:lower():find("berry") then
+                        game.Players.LocalPlayer.Character.Humanoid:EquipTool(tool)
+                        tool:Activate()
+                    end
+                end
+            end
+            task.wait(5)
+        end
+    end    
 })
+
+-- [[ TAB 5: VISUALS & UTILITY ]]
+local UtilTab = Window:MakeTab({Name = "Visuals & Settings", Icon = "rbxassetid://4483345906"})
+
+UtilTab:AddButton({
+    Name = "Night Skip (No Fog/FullBright)",
+    Callback = function()
+        game:GetService("Lighting").Brightness = 2
+        game:GetService("Lighting").ClockTime = 14
+        game:GetService("Lighting").FogEnd = 100000
+    end    
+})
+
+UtilTab:AddToggle({
+    Name = "ESP (Gems/Eggs/Chests)",
+    Default = false,
+    Callback = function(Value)
+        _G.ESP = Value
+        while _G.ESP do
+            for _, v in pairs(game.Workspace:GetDescendants()) do
+                if (v.Name:lower():find("egg") or v.Name:lower():find("chest") or v.Name:lower():find("diamond")) and not v:FindFirstChild("Highlight") then
+                    Instance.new("Highlight", v).FillColor = Color3.fromRGB(255,255,0)
+                end
+            end
+            task.wait(5)
+        end
+    end    
+})
+
+UtilTab:AddButton({Name = "Server Hop", Callback = function() --[[ Hopper Code Here ]] end})
+
+-- [[ ANTI-BAN PROTECTION ]]
+local mt = getrawmetatable(game)
+setreadonly(mt, false)
+local old = mt.__namecall
+mt.__namecall = newcclosure(function(self, ...)
+    if getnamecallmethod() == "FireServer" and self.Name == "DetectionRemote" then return nil end
+    return old(self, ...)
+end)
+
+OrionLib:Init()
